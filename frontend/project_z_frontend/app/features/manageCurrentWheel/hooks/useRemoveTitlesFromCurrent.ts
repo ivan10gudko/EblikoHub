@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import type { TitleShort } from "~/entities/titleRecord";
 import {
     WheelCurrentService,
     type WheelCurrent,
@@ -17,12 +17,12 @@ export const useRemoveTitlesFromCurrent = () => {
         onMutate: async (titleIds) => {
             await queryClient.cancelQueries({ queryKey: wheelCurrentKeys.all });
 
-            const previous = queryClient.getQueryData<WheelCurrent<TitleRecord>>(wheelCurrentKeys.all);
+            const previous = queryClient.getQueryData<WheelCurrent<TitleShort>>(wheelCurrentKeys.all);
             const idsToRemove = new Set(titleIds);
 
-            queryClient.setQueryData<WheelCurrent<TitleRecord>>(
+            queryClient.setQueryData<WheelCurrent<TitleShort>>(
                 wheelCurrentKeys.all,
-                (old: WheelCurrent<TitleRecord> | undefined) => {
+                (old: WheelCurrent<TitleShort> | undefined) => {
                     if (!old) return old;
 
                     return {

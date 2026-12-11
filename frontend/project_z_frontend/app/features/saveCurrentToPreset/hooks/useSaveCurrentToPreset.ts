@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import type { TitleShort } from "~/entities/titleRecord";
 import type { WheelCurrent } from "~/entities/wheel-current";
 import {
     WheelPresetService,
@@ -9,13 +9,14 @@ import {
 import { notify } from "~/shared/lib";
 import { getErrorMessage } from "~/shared/utils/getErrorMessage";
 
-const mapCurrentToPreset = (current: WheelCurrent<TitleRecord>, name: string) => {
+const mapCurrentToPreset = (current: WheelCurrent<TitleShort>, name: string) => {
     return {
         name,
         mode: current.mode,
         spinDuration: current.spinDuration,
         titles: current.titles.map((titleConfig) => ({
             titleId: titleConfig.title.titleId,
+            multiplier: titleConfig.multiplier,
         })),
     };
 };
@@ -27,7 +28,7 @@ export const useSaveCurrentToPreset = () => {
             currentWheel,
             name,
         }: {
-            currentWheel: WheelCurrent<TitleRecord>;
+            currentWheel: WheelCurrent<TitleShort>;
             name: string;
         }) => {
             const preset = mapCurrentToPreset(currentWheel, name);
@@ -69,7 +70,7 @@ export const useSaveCurrentToPreset = () => {
     });
 
     return {
-        saveCurrentToPreset: (currentWheel: WheelCurrent<TitleRecord>, name: string) =>
+        saveCurrentToPreset: (currentWheel: WheelCurrent<TitleShort>, name: string) =>
             mutation.mutate({ currentWheel, name }),
         isLoading: mutation.isPending,
         isError: mutation.isError,

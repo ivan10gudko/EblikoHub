@@ -120,6 +120,7 @@ public class WheelCurrentSettingsServiceImp implements WheelCurrentSettingsServi
                     WheelCurrentTitleEntity te = new WheelCurrentTitleEntity();
                     te.setWheelSettings(settings);
                     te.setTitle(pt.getTitleId());
+                    te.setMultiplier(pt.getMultiplier() == null ? 1 : pt.getMultiplier());
                     return te;
                 })
                 .toList();

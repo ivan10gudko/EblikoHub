@@ -20,6 +20,7 @@ export interface WheelPreset<T = unknown> {
 
 export interface WheelConfigTitle<T> {
     title: T;
+    multiplier: number;
     createdAt: string;
 }
 
@@ -29,6 +30,7 @@ export interface CreateWheelPreset {
     spinDuration: number;
     titles: Array<{
         titleId: number;
+        multiplier?: number;
     }>;
 }
 

@@ -4,6 +4,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import WhatshotIcon from "@mui/icons-material/Whatshot";
 import MeetingRoomIcon from "@mui/icons-material/MeetingRoom";
 import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
+import CasinoIcon from "@mui/icons-material/Casino";
 import PersonIcon from "@mui/icons-material/Person";
 
 import BurgerIcon from "../../shared/ui/Burger/BurgerIcon";
@@ -37,6 +38,12 @@ const getNavConfig = (isAuth: boolean, userId: string | null): NavItem[] => [
     to: isAuth && userId ? `/watchlist/${userId}` : "/auth/login",
     label: "Watchlist",
     icon: FormatListBulletedIcon,
+    showInDesktop: true,
+  },
+  {
+    to: isAuth && userId ? "/wheel" : "/auth/login",
+    label: "Wheel",
+    icon: CasinoIcon,
     showInDesktop: true,
   },
   {

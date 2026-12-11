@@ -10,6 +10,7 @@ export interface WheelCurrent<T = unknown> {
 
 export interface WheelConfigTitle<T> {
     title: T;
+    multiplier: number;
     createdAt: string;
 }
 

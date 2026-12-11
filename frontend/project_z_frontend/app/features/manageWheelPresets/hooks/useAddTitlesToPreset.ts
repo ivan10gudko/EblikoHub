@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import { toTitleShort, type TitleRecord, type TitleShort } from "~/entities/titleRecord";
 import {
     WheelPresetService,
     type WheelPreset,
@@ -17,35 +17,36 @@ export const useAddTitlesToPreset = () => {
             titles,
         }: {
             presetId: string;
-            titles: TitleRecord[];
+            titles: Array<TitleRecord | TitleShort>;
         }) => {
             await WheelPresetService.addTitles(
                 presetId,
-                titles.map(({ titleId }) => ({ titleId })),
+                titles.map(({ titleId }) => ({ titleId, multiplier: 1 })),
             );
         },
         onMutate: async ({ presetId, titles }) => {
             await queryClient.cancelQueries({ queryKey: wheelPresetKeys.all });
 
             const previousList = queryClient.getQueryData<Array<WheelPresetShort>>(wheelPresetKeys.all);
-            const previousDetail = queryClient.getQueryData<WheelPreset<TitleRecord>>(
+            const previousDetail = queryClient.getQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
             );
             const now = new Date().toISOString();
 
             let addedCount = 0;
 
-            queryClient.setQueryData<WheelPreset<TitleRecord>>(
+            queryClient.setQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
-                (old: WheelPreset<TitleRecord> | undefined) => {
+                (old: WheelPreset<TitleShort> | undefined) => {
                     if (!old) return old;
 
                     const existingIds = new Set(old.titles.map((config) => config.title.titleId));
-
                     const newTitles = titles
+                        .map(toTitleShort)
                         .filter((title) => !existingIds.has(title.titleId))
                         .map((title) => ({
                             title,
+                            multiplier: 1,
                             createdAt: now,
                         }));
 

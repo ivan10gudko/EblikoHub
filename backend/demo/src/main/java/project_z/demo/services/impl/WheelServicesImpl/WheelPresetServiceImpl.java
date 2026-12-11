@@ -1,6 +1,8 @@
 package project_z.demo.services.impl.WheelServicesImpl;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -77,6 +79,13 @@ public class WheelPresetServiceImpl implements WheelPresetService {
             throw new ResourceNotFoundException("Some titles not found or do not belong to this user");
         }
 
+        Map<Long, Integer> multiplierByTitleId = new HashMap<>();
+        for (WheelPresetTitleCreateDto titleDto : dto.titles()) {
+            multiplierByTitleId.put(
+                    titleDto.titleId(),
+                    titleDto.multiplier() == null ? 1 : titleDto.multiplier());
+        }
+
         WheelPresetEntity preset = createMapper.mapFrom(dto);
         preset.setUser(user);
 
@@ -85,6 +94,7 @@ public class WheelPresetServiceImpl implements WheelPresetService {
                     WheelPresetTitleEntity te = new WheelPresetTitleEntity();
                     te.setPresetId(preset);
                     te.setTitleId(title);
+                    te.setMultiplier(multiplierByTitleId.getOrDefault(title.getTitleId(), 1));
                     return te;
                 })
                 .toList();

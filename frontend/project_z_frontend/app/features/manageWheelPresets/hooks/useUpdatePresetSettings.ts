@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import type { TitleShort } from "~/entities/titleRecord";
 import {
     WheelPresetService,
     type UpdateWheelPresetSettings,
@@ -15,14 +15,14 @@ type UpdatePresetSettingsVariables = UpdateWheelPresetSettings & { presetId: str
 export const useUpdatePresetSettings = () => {
     const queryClient = useQueryClient();
     const mutation = useMutation({
-        mutationFn: async ({ presetId: _presetId, ...settings }: UpdatePresetSettingsVariables) => {
-            await WheelPresetService.updateSettings(settings);
+        mutationFn: async ({ presetId, ...settings }: UpdatePresetSettingsVariables) => {
+            await WheelPresetService.updateSettings(presetId, settings);
         },
         onMutate: async ({ presetId, ...settings }) => {
             await queryClient.cancelQueries({ queryKey: wheelPresetKeys.all });
 
             const previousList = queryClient.getQueryData<Array<WheelPresetShort>>(wheelPresetKeys.all);
-            const previousDetail = queryClient.getQueryData<WheelPreset<TitleRecord>>(
+            const previousDetail = queryClient.getQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
             );
             const now = new Date().toISOString();
@@ -39,9 +39,9 @@ export const useUpdatePresetSettings = () => {
                 },
             );
 
-            queryClient.setQueryData<WheelPreset<TitleRecord>>(
+            queryClient.setQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
-                (old: WheelPreset<TitleRecord> | undefined) => {
+                (old: WheelPreset<TitleShort> | undefined) => {
                     if (!old) return old;
                     return {
                         ...old,

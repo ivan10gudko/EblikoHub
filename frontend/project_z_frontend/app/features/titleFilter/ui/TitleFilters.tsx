@@ -1,9 +1,22 @@
-import { useTitleFilterStore } from "../store/titleFilter.store";
+import { titleTypeFilterOptions } from "~/entities/titleRecord";
 import { Button } from "~/shared/ui/Button";
-import SortControl from "./SortControl";
-import StatusFilter from "./StatusFilter";
-import SearchFilter from "./SearchFilter";
-import TypeFilter from "./TitleTypeFilter";
+import {
+  FilterCheckboxGroup,
+  FilterSearch,
+  FilterSort,
+  FilterStatus,
+} from "~/shared/ui/Filters";
+import type { Option } from "~/shared/ui/Select/Select";
+import { useTitleFilterStore, type TitleSortType } from "../store/titleFilter.store";
+
+const sortOptions: Option[] = [
+  { label: "Rating", value: "rating" },
+  { label: "Title", value: "titleName" },
+  { label: "Date Added", value: "createdAt" },
+  { label: "Status", value: "status" },
+  { label: "Custom Order", value: "customOrder" },
+  { label: "Average Rating", value: "avgRating" },
+];
 
 interface TitleFiltersProps {
   statusCount?: Record<string, number>;
@@ -16,7 +29,7 @@ export const TitleFilters = ({
   typeCount,
   compact = false,
 }: TitleFiltersProps) => {
-  const { search, setSearch, reset } = useTitleFilterStore();
+  const filters = useTitleFilterStore();
 
   return (
     <div
@@ -26,17 +39,37 @@ export const TitleFilters = ({
           : "p-4 bg-background/40 rounded-2xl shadow-sm border border-border max-h-[calc(100vh-106px)] sm:max-h-[calc(100vh-130px)] overflow-y-auto pb-6 hide-scrollbar"
       }`}
     >
-      <SearchFilter searchQuery={search} setSearchQuery={setSearch} />
+      <FilterSearch
+        value={filters.search}
+        onSearch={filters.setSearch}
+        resetKey={filters.search}
+      />
 
-      <SortControl />
+      <FilterSort<TitleSortType>
+        value={filters.sortBy}
+        options={sortOptions}
+        onChange={filters.setSort}
+        order={filters.order}
+        onToggleOrder={filters.toggleOrder}
+      />
 
-      <StatusFilter statusCount={statusCount} />
+      <FilterStatus
+        value={filters.status}
+        onChange={filters.setStatus}
+        counts={statusCount}
+      />
 
       <div className="flex flex-col gap-6">
-        <TypeFilter typeCount={typeCount} />
+        <FilterCheckboxGroup
+          label="Title Type"
+          options={titleTypeFilterOptions}
+          selected={filters.types}
+          onToggle={filters.toggleType}
+          counts={typeCount}
+        />
 
         <Button
-          onClick={reset}
+          onClick={filters.reset}
           variant="resetFilters"
           className="py-3 mt-1 w-full"
         >

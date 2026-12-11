@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import type { TitleShort } from "~/entities/titleRecord";
 import {
     WheelCurrentService,
     type WheelCurrent,
@@ -18,13 +18,13 @@ export const useLoadPreset = () => {
         onMutate: async (presetId) => {
             await queryClient.cancelQueries({ queryKey: wheelCurrentKeys.all });
 
-            const previous = queryClient.getQueryData<WheelCurrent<TitleRecord>>(wheelCurrentKeys.all);
-            const preset = queryClient.getQueryData<WheelPreset<TitleRecord>>(
+            const previous = queryClient.getQueryData<WheelCurrent<TitleShort>>(wheelCurrentKeys.all);
+            const preset = queryClient.getQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
             );
 
             if (previous && preset) {
-                queryClient.setQueryData<WheelCurrent<TitleRecord>>(wheelCurrentKeys.all, {
+                queryClient.setQueryData<WheelCurrent<TitleShort>>(wheelCurrentKeys.all, {
                     ...previous,
                     mode: preset.mode,
                     spinDuration: preset.spinDuration,

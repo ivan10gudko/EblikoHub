@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import { toTitleShort, type TitleRecord, type TitleShort } from "~/entities/titleRecord";
 import {
     WheelCurrentService,
     type WheelCurrent,
@@ -11,26 +11,29 @@ import { getErrorMessage } from "~/shared/utils/getErrorMessage";
 export const useAddTitlesToCurrent = () => {
     const queryClient = useQueryClient();
     const mutation = useMutation({
-        mutationFn: async (titles: TitleRecord[]) => {
-            await WheelCurrentService.addTitles(titles.map(({ titleId }) => ({ titleId })));
+        mutationFn: async (titles: Array<TitleRecord | TitleShort>) => {
+            await WheelCurrentService.addTitles(
+                titles.map(({ titleId }) => ({ titleId, multiplier: 1 })),
+            );
         },
         onMutate: async (titles) => {
             await queryClient.cancelQueries({ queryKey: wheelCurrentKeys.all });
 
-            const previous = queryClient.getQueryData<WheelCurrent<TitleRecord>>(wheelCurrentKeys.all);
+            const previous = queryClient.getQueryData<WheelCurrent<TitleShort>>(wheelCurrentKeys.all);
             const now = new Date().toISOString();
 
-            queryClient.setQueryData<WheelCurrent<TitleRecord>>(
+            queryClient.setQueryData<WheelCurrent<TitleShort>>(
                 wheelCurrentKeys.all,
-                (old: WheelCurrent<TitleRecord> | undefined) => {
+                (old: WheelCurrent<TitleShort> | undefined) => {
                     if (!old) return old;
 
                     const existingIds = new Set(old.titles.map((config) => config.title.titleId));
-
                     const newTitles = titles
+                        .map(toTitleShort)
                         .filter((title) => !existingIds.has(title.titleId))
                         .map((title) => ({
                             title,
+                            multiplier: 1,
                             createdAt: now,
                         }));
 

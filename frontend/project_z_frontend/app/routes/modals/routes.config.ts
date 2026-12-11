@@ -26,7 +26,15 @@ const adminModals = {
     banDetails: { path: "bans/:banId", file: "./routes/modals/room.ban.details.tsx" },
 } satisfies Record<string, ModalRouteDef>;
 
-export const titleModalRoutes = (prefixName: string, keys?: (keyof typeof titleModals)[]) => {
+const wheelModals = {
+    guide: { path: "guide", file: "./routes/modals/wheel.guide.tsx" },
+    add: { path: "add", file: "./routes/modals/wheel.add.tsx" },
+} satisfies Record<string, ModalRouteDef>;
+
+export const wheelModalRoutes = (prefixName: string, keys?: (keyof typeof wheelModals)[]) =>
+    pickModals(wheelModals, prefixName, keys);
+
+export const titleModalRoutes =(prefixName: string, keys?: (keyof typeof titleModals)[]) => {
     const baseModals = pickModals(titleModals, prefixName, keys);
 
     return baseModals.map((r) => {

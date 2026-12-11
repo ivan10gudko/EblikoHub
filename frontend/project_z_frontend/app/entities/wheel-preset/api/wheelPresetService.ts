@@ -1,4 +1,5 @@
 import { apiClient } from "~/shared/api";
+import type { WheelTitleMultiplierUpdate } from "~/shared/types/wheel";
 import type { CreateWheelPreset, UpdateWheelPresetSettings, WheelPreset, WheelPresetShort } from "../model/wheelPreset.types";
 
 interface WheelPresetService {
@@ -6,9 +7,10 @@ interface WheelPresetService {
     getById<T = unknown>(id: string): Promise<WheelPreset<T>>;
     create<T = unknown>(preset: CreateWheelPreset): Promise<WheelPreset<T>>;
     delete(id: string): Promise<void>;
-    updateSettings<T = unknown>(settings: UpdateWheelPresetSettings): Promise<WheelPreset<T>>;
-    addTitles(presetId: string, titleIds: Array<{ titleId: number }>): Promise<void>;
+    updateSettings<T = unknown>(presetId: string, settings: UpdateWheelPresetSettings): Promise<WheelPreset<T>>;
+    addTitles(presetId: string, titles: Array<{ titleId: number; multiplier?: number }>): Promise<void>;
     removeTitles(presetId: string, titleIds: Array<number>): Promise<void>;
+    updateMultipliers(presetId: string, updates: Array<WheelTitleMultiplierUpdate>): Promise<void>;
 }
 
 export const WheelPresetService: WheelPresetService = {
@@ -31,16 +33,20 @@ export const WheelPresetService: WheelPresetService = {
         await apiClient.delete(`/wheel/presets/${id}`);
     },
 
-    updateSettings: async <T = unknown>(settings: UpdateWheelPresetSettings) => {
-        const response = await apiClient.patch<WheelPreset<T>>("/wheel/presets/settings", settings);
+    updateSettings: async <T = unknown>(presetId: string, settings: UpdateWheelPresetSettings) => {
+        const response = await apiClient.patch<WheelPreset<T>>(`/wheel/presets/${presetId}`, settings);
         return response.data;
     },
 
-    addTitles: async (presetId: string, titleIds: Array<{ titleId: number }>) => {
-        await apiClient.post(`/wheel/presets/${presetId}/titles`, { titleIds });
+    addTitles: async (presetId, titles) => {
+        await apiClient.post(`/wheel/presets/${presetId}/titles`, titles);
     },
 
-    removeTitles: async (presetId: string, titleIds: Array<number>) => {
-        await apiClient.delete(`/wheel/presets/${presetId}/titles`, { data: { titleIds } });
+    removeTitles: async (presetId, titleIds) => {
+        await apiClient.delete(`/wheel/presets/${presetId}/titles`, { data: titleIds });
+    },
+
+    updateMultipliers: async (presetId, updates) => {
+        await apiClient.patch(`/wheel/presets/${presetId}/titles`, updates);
     },
 };

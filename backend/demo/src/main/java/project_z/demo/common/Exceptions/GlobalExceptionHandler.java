@@ -25,6 +25,7 @@ import project_z.demo.common.Exceptions.UserFavoriteTitleExceptions.UserFavorite
 import project_z.demo.common.Exceptions.UserFavoriteCharacterExceptions.UserFavoriteCharacterPositionOccupiedException;
 import project_z.demo.common.Exceptions.UserFavoriteCharacterExceptions.UserFavoriteCharactersLimitReachedException;
 import project_z.demo.common.Exceptions.CharacterExceptions.CharacterWithThatMalIdAlreadyExistsException;
+import project_z.demo.common.Exceptions.WheelPresetExceptions.InvalidWheelMultiplierException;
 import project_z.demo.common.Exceptions.WheelPresetExceptions.WheelPresetAlreadyExists;
 
 @RestControllerAdvice
@@ -71,6 +72,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(WheelPresetAlreadyExists.class)
     public ResponseEntity<Map<String, Object>> handleAlreadyExists(WheelPresetAlreadyExists ex) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(InvalidWheelMultiplierException.class)
+    public ResponseEntity<Map<String, Object>> handleInvalidWheelMultiplier(InvalidWheelMultiplierException ex) {
         return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);
     }
 

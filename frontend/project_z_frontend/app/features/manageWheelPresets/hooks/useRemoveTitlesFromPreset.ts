@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { TitleRecord } from "~/entities/titleRecord";
+import type { TitleShort } from "~/entities/titleRecord";
 import {
     WheelPresetService,
     type WheelPreset,
@@ -25,7 +25,7 @@ export const useRemoveTitlesFromPreset = () => {
             await queryClient.cancelQueries({ queryKey: wheelPresetKeys.all });
 
             const previousList = queryClient.getQueryData<Array<WheelPresetShort>>(wheelPresetKeys.all);
-            const previousDetail = queryClient.getQueryData<WheelPreset<TitleRecord>>(
+            const previousDetail = queryClient.getQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
             );
             const idsToRemove = new Set(titleIds);
@@ -33,9 +33,9 @@ export const useRemoveTitlesFromPreset = () => {
 
             let removedCount = titleIds.length;
 
-            queryClient.setQueryData<WheelPreset<TitleRecord>>(
+            queryClient.setQueryData<WheelPreset<TitleShort>>(
                 wheelPresetKeys.detail(presetId),
-                (old: WheelPreset<TitleRecord> | undefined) => {
+                (old: WheelPreset<TitleShort> | undefined) => {
                     if (!old) return old;
 
                     const nextTitles = old.titles.filter(

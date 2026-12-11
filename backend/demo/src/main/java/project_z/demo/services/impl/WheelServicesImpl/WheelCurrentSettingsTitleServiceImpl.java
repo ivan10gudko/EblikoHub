@@ -1,5 +1,6 @@
 package project_z.demo.services.impl.WheelServicesImpl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -8,7 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import project_z.demo.common.Exceptions.ResourceNotFoundException;
+import project_z.demo.common.Exceptions.WheelPresetExceptions.InvalidWheelMultiplierException;
 import project_z.demo.dto.WheelCurrentSettingsTitleDtos.WheelCurrentSettingsTitleCreateDto;
+import project_z.demo.dto.WheelCurrentSettingsTitleDtos.WheelCurrentSettingsTitlePatchDto;
 import project_z.demo.entity.wheelEntitys.WheelCurrentTitleEntity;
 import project_z.demo.entity.wheelEntitys.WheelCurrentTitleId;
 import project_z.demo.repositories.TitleRepository;
@@ -50,6 +53,35 @@ public class WheelCurrentSettingsTitleServiceImpl implements WheelCurrentSetting
                 .toList();
 
         repository.deleteAllById(ids);
+    }
+
+    @Override
+    @Transactional
+    public void updateMultipliers(UUID userId, List<WheelCurrentSettingsTitlePatchDto> dtos) {
+        if (dtos == null || dtos.isEmpty()) {
+            return;
+        }
+        if (!settingsRepository.existsById(userId)) {
+            throw new ResourceNotFoundException("Settings not found for user: " + userId);
+        }
+
+        List<WheelCurrentTitleEntity> entities = new ArrayList<>();
+        for (WheelCurrentSettingsTitlePatchDto dto : dtos) {
+            assertMultiplier(dto.multiplier());
+            WheelCurrentTitleId id = new WheelCurrentTitleId(userId, dto.titleId());
+            WheelCurrentTitleEntity entity = repository.findById(id)
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Title " + dto.titleId() + " is not on the wheel"));
+            entity.setMultiplier(dto.multiplier());
+            entities.add(entity);
+        }
+        repository.saveAll(entities);
+    }
+
+    private void assertMultiplier(Integer multiplier) {
+        if (multiplier == null || multiplier < 1 || multiplier > 5) {
+            throw new InvalidWheelMultiplierException("multiplier must be between 1 and 5");
+        }
     }
 
 }

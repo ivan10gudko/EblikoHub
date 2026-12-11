@@ -96,6 +96,11 @@ export const TitleTypeOptionsColors: Record<TitleType, string> = {
     [TitleType.HENTAI]: "text-red-500/90",
 };
 
+export const titleTypeFilterOptions = titleTypeOptions.map((option) => ({
+    ...option,
+    color: TitleTypeOptionsColors[option.value] ?? "text-foreground",
+}));
+
 export interface TitleStats {
     statusCount: Record<string, number>;
     typeCount: Record<string, number>;
