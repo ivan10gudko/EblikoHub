@@ -4,6 +4,12 @@ echo ===================================
 echo   Starting Spring Boot Backend...
 echo ===================================
 cd demo
+if not exist .env (
+    echo.
+    echo [ERROR] demo\.env is missing. Pull secrets with Doppler or create the file, then retry.
+    pause
+    exit /b 1
+)
 docker compose up -d --build
 
 if %ERRORLEVEL% EQU 0 (
