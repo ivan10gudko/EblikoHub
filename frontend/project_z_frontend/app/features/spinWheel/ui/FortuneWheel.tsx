@@ -1,10 +1,10 @@
 import { animate, motion, useMotionValue, useMotionValueEvent, type AnimationPlaybackControls } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TitleTypeOptionsColors } from "~/entities/titleRecord";
-import { cn } from "~/shared/lib";
+import { cn, pickWeightedIndex } from "~/shared/lib";
 import { Button } from "~/shared/ui/Button";
 import { LogoImg } from "~/shared/ui/Logo";
-import { indexUnderPointer, pickWeightedIndex, spinTarget } from "../lib/spin";
+import { indexUnderPointer, spinTarget } from "../lib/spin";
 import { SLICE_TRANSITION_SECONDS, useSliceTransition, type WheelSegment } from "../lib/useSliceTransition";
 import { useSpaceKey } from "../lib/useSpaceKey";
 import type { WheelSlice } from "../types";

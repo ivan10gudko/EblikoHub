@@ -1,16 +1,3 @@
-export const pickWeightedIndex = (weights: number[]) => {
-    if (weights.length === 0) return 0;
-    const total = weights.reduce((sum, weight) => sum + Math.max(weight, 1), 0);
-    let cursor = Math.random() * total;
-
-    for (let index = 0; index < weights.length; index += 1) {
-        cursor -= Math.max(weights[index], 1);
-        if (cursor <= 0) return index;
-    }
-
-    return weights.length - 1;
-};
-
 export const indexUnderPointer = (rotation: number, weights: number[]) => {
     const total = weights.reduce((sum, weight) => sum + weight, 0);
     const normalized = ((rotation % 360) + 360) % 360;
