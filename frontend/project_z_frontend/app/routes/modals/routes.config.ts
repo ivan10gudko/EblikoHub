@@ -29,6 +29,7 @@ const adminModals = {
 const wheelModals = {
     guide: { path: "guide", file: "./routes/modals/wheel.guide.tsx" },
     add: { path: "add", file: "./routes/modals/wheel.add.tsx" },
+    winner: { path: "winner", file: "./routes/modals/wheel.winner.tsx" },
 } satisfies Record<string, ModalRouteDef>;
 
 export const wheelModalRoutes = (prefixName: string, keys?: (keyof typeof wheelModals)[]) =>

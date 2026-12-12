@@ -1,9 +1,17 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import type { TitleShort } from "~/entities/titleRecord";
 
 export type WheelListTab = "titles" | "presets";
 
+export interface WheelChampion {
+    title: TitleShort;
+    elimination: boolean;
+}
+
 interface WheelSessionState {
+    champion: WheelChampion | null;
+    setChampion: (champion: WheelChampion) => void;
     isSpinning: boolean;
     setSpinning: (value: boolean) => void;
     activeTab: WheelListTab;
@@ -20,6 +28,8 @@ interface WheelSessionState {
 export const useWheelSession = create<WheelSessionState>()(
     persist(
         (set) => ({
+            champion: null,
+            setChampion: (champion) => set({ champion }),
             isSpinning: false,
             setSpinning: (isSpinning) => set({ isSpinning }),
             activeTab: "titles",

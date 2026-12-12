@@ -51,7 +51,7 @@ const slides: GuideSlide[] = [
         title: "Doubles",
         lead: "Want a favourite to win more often? Boost it.",
         points: [
-            "Click a slice or a row in the list to go 1x → 2x … up to 5x.",
+            "Click a row in the list to go 1x → 2x … up to 5x.",
             "Every win takes one step off the multiplier (4x → 3x). In Elimination a title leaves the wheel only when it wins at 1x.",
         ],
         icon: BoltIcon,

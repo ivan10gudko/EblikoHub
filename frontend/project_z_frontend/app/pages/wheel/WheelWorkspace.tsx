@@ -28,8 +28,10 @@ import { WHEEL_ADD_PATH } from "~/widgets/wheelAddTitles";
 import { WHEEL_GUIDE_PATH } from "~/widgets/wheelGuide";
 import { WheelPresetsPanel } from "~/widgets/wheelPresets";
 import { WheelTitleList } from "~/widgets/wheelTitleList";
+import { WHEEL_WINNER_PATH } from "~/widgets/wheelWinner";
 
 const NO_ELIMINATED: number[] = [];
+const CELEBRATION_DELAY_MS = 1100;
 
 const toSlice = (item: WheelConfigTitle<TitleShort>): WheelSlice => ({
     titleId: item.title.titleId,
@@ -48,14 +50,14 @@ export const WheelWorkspace = () => {
     const isSpinning = useWheelSession((state) => state.isSpinning);
     const setSpinning = useWheelSession((state) => state.setSpinning);
     const exitPresetEdit = useWheelSession((state) => state.exitPresetEdit);
-    // Selector must return a stable reference: a fresh `[]` on every call makes
-    // zustand v5 re-render forever ("Maximum update depth exceeded").
     const eliminatedIds = useWheelSession((state) =>
         userId ? (state.eliminatedByUser[userId] ?? NO_ELIMINATED) : NO_ELIMINATED,
     );
     const eliminate = useWheelSession((state) => state.eliminate);
     const clearEliminated = useWheelSession((state) => state.clearEliminated);
     const forgetEliminated = useWheelSession((state) => state.forgetEliminated);
+    const setChampion = useWheelSession((state) => state.setChampion);
+    const celebrationRef = useRef<number | undefined>(undefined);
 
     const { preset, isLoading: presetLoading } = useWheelPreset<TitleShort>(editingPresetId ?? undefined);
     const { updateSettings } = useUpdateCurrentSettings();
@@ -79,6 +81,9 @@ export const WheelWorkspace = () => {
     useEffect(() => {
         setPresetName(preset?.name ?? "");
     }, [preset?.id, preset?.name]);
+
+    // Leaving the page mid-spin stops the animation, so the flag must not stay set.
+    useEffect(() => () => setSpinning(false), [setSpinning]);
 
     const editingRef = useRef(editing);
     const modeRef = useRef(mode);
@@ -113,6 +118,22 @@ export const WheelWorkspace = () => {
     const slices = activeTitles.map(toSlice);
     const facets = countWheelFacets(titles.map((item) => item.title));
 
+    useEffect(() => () => window.clearTimeout(celebrationRef.current), []);
+
+    const celebrate = (titleId: number, elimination: boolean) => {
+        const champion = titles.find((item) => item.title.titleId === titleId);
+        if (!champion) return;
+        setChampion({ title: champion.title, elimination });
+        celebrationRef.current = window.setTimeout(() => navigate(WHEEL_WINNER_PATH), CELEBRATION_DELAY_MS);
+    };
+
+   const gameOver = !editing && titles.length >= 2 && activeTitles.length < 2;
+
+    const restartGame = () => {
+        window.clearTimeout(celebrationRef.current);
+        if (userId) clearEliminated(userId);
+    };
+
     const cycleMultiplier = (titleId: number, multiplier: number) => {
         if (isSpinning) return;
         if (editing && editingPresetId) {
@@ -131,8 +152,29 @@ export const WheelWorkspace = () => {
         if (userId) forgetEliminated(userId, [titleId]);
     };
 
+    const handleSpinEnd = (winner : WheelSlice) => {
+        setSpinning(false);
+        if (!userId || editing) return;
+        const boosted = winner.multiplier > 1;
+        if (boosted) {
+            updateCurrentMultipliers([
+                { titleId: winner.titleId, multiplier: winner.multiplier - 1 },
+            ]);
+        }
+        if (mode !== "ELIMINATION") {
+            celebrate(winner.titleId, false);
+            return;
+        }
+        if (boosted) return;
+        eliminate(userId, winner.titleId);
+
+        const remaining = slices.filter((slice) => slice.titleId !== winner.titleId);
+        if (remaining.length !== 1) return true;
+        celebrate(remaining[0].titleId, true);
+    }
+
     return (
-        <div className="flex flex-col lg:flex-row gap-4 p-4 sm:px-6 w-full max-w-[1600px] mx-auto lg:flex-1 lg:min-h-0 lg:overflow-hidden">
+        <div className="flex flex-col lg:flex-row gap-4 p-4 sm:px-8 w-full max-w-[1400px] mx-auto lg:flex-1 lg:min-h-0 lg:overflow-hidden">
             <div className="lg:h-full lg:overflow-y-auto lg:shrink-0 hide-scrollbar lg:rounded-3xl lg:border lg:border-border lg:bg-card lg:p-4 lg:shadow">
             <FilterResponsiveWrapper pageTitle="Wheel">
         <div className="flex flex-col gap-6">
@@ -192,26 +234,12 @@ export const WheelWorkspace = () => {
                         spinDuration={duration}
                         canSpin={!editing && slices.length >= 2 && !isSpinning}
                         hideSpin={editing}
-                        onSpinStart={() => setSpinning(true)}
-                        onSpinEnd={(winner) => {
-                            setSpinning(false);
-                            if (!userId || editing) return;
-                            // A boosted title only loses one multiplier step per win (in both modes);
-                            // it takes a 1x win to actually leave the wheel in Elimination.
-                            if (winner.multiplier > 1) {
-                                updateCurrentMultipliers([
-                                    { titleId: winner.titleId, multiplier: winner.multiplier - 1 },
-                                ]);
-                                return;
-                            }
-                            if (mode === "ELIMINATION") eliminate(userId, winner.titleId);
+                        onRestart={gameOver ? restartGame : undefined}
+                        onSpinStart={() => {
+                            window.clearTimeout(celebrationRef.current);
+                            setSpinning(true);
                         }}
-                        onSliceClick={(titleId) => {
-                            const current = titles.find((item) => item.title.titleId === titleId);
-                            if (!current) return;
-                            const next = (current.multiplier ?? 1) >= 5 ? 1 : (current.multiplier ?? 1) + 1;
-                            cycleMultiplier(titleId, next);
-                        }}
+                        onSpinEnd={handleSpinEnd}
                     />
                     </div>
                 )}

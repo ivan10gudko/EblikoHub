@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { toTitleShort, type TitleRecord, type TitleShort } from "~/entities/titleRecord";
 import { useInfinityTitles } from "~/entities/titleRecord/hooks/useInfinityTitles";
-import { useWheelFilterStore, overallRating } from "~/features/wheelFilter";
+import { useWheelFilterStore } from "~/features/wheelFilter";
 import { cn } from "~/shared/lib";
 import { Button } from "~/shared/ui/Button";
 import { Checkbox } from "~/shared/ui/CheckBox";
 import { InfiniteScrollLoader } from "~/shared/ui/infinityScroll";
+import { WatchlistRowReadOnly } from "~/widgets/WatchListTable/WatchlistRow/WatchlistRowReadOnly";
 
 interface TitleCatalogPickerProps {
     userId: string | null;
@@ -103,45 +104,34 @@ export const TitleCatalogPicker = ({
                         No titles match these filters.
                     </p>
                 )}
-                {visible.map((title) => {
+                {visible.map((title, index) => {
                     const locked = lockedIds.has(title.titleId);
                     const checked = locked || selected.has(title.titleId);
-                    const rating = overallRating(title.rating);
 
                     return (
-                        <div
+                        <WatchlistRowReadOnly
                             key={title.titleId}
-                            role="button"
-                            tabIndex={locked ? -1 : 0}
-                            onClick={() => toggle(title)}
-                            onKeyDown={(event) => {
-                                if (locked) return;
-                                if (event.key === "Enter" || event.key === " ") {
-                                    event.preventDefault();
-                                    toggle(title);
-                                }
-                            }}
+                            title={title}
+                            index={index}
+                            showNumber={false}
+                            interactive={false}
+                            onRowClick={toggle}
                             className={cn(
-                                "flex items-center gap-3 rounded-xl border p-2 text-left transition-colors",
-                                checked
-                                    ? "border-primary bg-primary/10"
-                                    : "border-border bg-card/60 hover:border-primary/40",
-                                locked && "opacity-60",
+                                "shrink-0",
+                                checked && "border-primary bg-primary/10 hover:border-primary",
+                                locked && "cursor-default opacity-60",
                             )}
-                        >
-                            <div className="pointer-events-none">
-                                <Checkbox checked={checked} onChange={() => undefined} disabled={locked} />
-                            </div>
-                            {title.imageUrl ? (
-                                <img src={title.imageUrl} alt="" className="h-12 w-9 rounded-md object-cover" />
-                            ) : (
-                                <div className="h-12 w-9 rounded-md bg-background-muted" />
-                            )}
-                            <span className="flex-1 min-w-0 truncate text-sm font-semibold">{title.titleName}</span>
-                            <span className="text-xs font-bold text-primary shrink-0">
-                                {rating === null ? "—" : rating.toFixed(1)}
-                            </span>
-                        </div>
+                            leading={
+                                <div className="shrink-0 pl-1" onClick={(event) => event.stopPropagation()}>
+                                    <Checkbox
+                                        checked={checked}
+                                        onChange={() => toggle(title)}
+                                        disabled={locked}
+                                        aria-label={`Select ${title.titleName}`}
+                                    />
+                                </div>
+                            }
+                        />
                     );
                 })}
                 <InfiniteScrollLoader
