@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { Modal } from "~/shared/ui/Modal";
-import { WheelAddTitles } from "~/widgets/wheelAddTitles";
+import { WheelAddTitles } from "~/widgets/wheelSetup";
 
 export default function WheelAddRoute() {
     const navigate = useNavigate();

@@ -6,7 +6,7 @@ import { cn } from "~/shared/lib";
 import { Button } from "~/shared/ui/Button";
 import { Checkbox } from "~/shared/ui/CheckBox";
 import { InfiniteScrollLoader } from "~/shared/ui/infinityScroll";
-import { WatchlistRowReadOnly } from "~/widgets/WatchListTable/WatchlistRow/WatchlistRowReadOnly";
+import { WatchlistRowReadOnly } from "~/widgets/WatchListTable";
 
 interface TitleCatalogPickerProps {
     userId: string | null;

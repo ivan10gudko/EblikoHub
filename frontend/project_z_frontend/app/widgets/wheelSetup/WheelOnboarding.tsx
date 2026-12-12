@@ -10,8 +10,8 @@ import { cn } from "~/shared/lib";
 import type { WheelMode } from "~/shared/types";
 import { Button } from "~/shared/ui/Button";
 import { FilterResponsiveWrapper } from "~/shared/ui/FilterResponsiveWrapper";
-import { FortuneWheel, type WheelSlice } from "~/widgets/fortuneWheel";
-import { WHEEL_GUIDE_PATH } from "~/widgets/wheelGuide";
+import { FortuneWheel, type WheelSlice } from "~/features/spinWheel";
+import { WHEEL_GUIDE_PATH } from "~/shared/constants";
 import { NotEnoughTitles } from "./NotEnoughTitles";
 import { TitleCatalogPicker } from "./TitleCatalogPicker";
 

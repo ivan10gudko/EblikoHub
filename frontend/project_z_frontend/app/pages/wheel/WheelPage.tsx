@@ -5,10 +5,11 @@ import { useCurrentWheel } from "~/entities/wheel-current";
 import type { TitleShort } from "~/entities/titleRecord";
 import { CREATE_CURRENT_WHEEL_KEY } from "~/features/manageCurrentWheel";
 import { Button } from "~/shared/ui/Button";
-import { hasSeenWheelGuide, WHEEL_GUIDE_PATH } from "~/widgets/wheelGuide";
-import { WheelOnboarding } from "~/widgets/wheelOnboarding";
-import { WheelWorkspace } from "~/widgets/wheelWorkspace";
+import { WHEEL_GUIDE_PATH } from "~/shared/constants";
+import { hasSeenWheelGuide } from "~/widgets/wheelGuide";
+import { WheelOnboarding } from "~/widgets/wheelSetup";
 import { WheelPageSkeleton } from "./WheelPageSkeleton";
+import { WheelWorkspace } from "./WheelWorkspace";
 
 export const WheelPage = () => {
     const navigate = useNavigate();

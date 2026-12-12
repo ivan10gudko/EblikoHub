@@ -18,17 +18,15 @@ import {
 } from "~/features/manageWheelPresets";
 import { countWheelFacets, WheelFilters, WheelSettings } from "~/features/wheelFilter";
 import { useWheelSession } from "~/features/wheelSession";
+import { FortuneWheel, type WheelSlice } from "~/features/spinWheel";
+import { WHEEL_ADD_PATH, WHEEL_GUIDE_PATH, WHEEL_WINNER_PATH } from "~/shared/constants";
 import { useDebouncedCallback } from "~/shared/hooks/useDebouncedCallback";
 import type { WheelMode } from "~/shared/types";
 import { Button } from "~/shared/ui/Button";
 import { FilterResponsiveWrapper } from "~/shared/ui/FilterResponsiveWrapper";
 import { cn } from "~/shared/lib";
-import { FortuneWheel, type WheelSlice } from "~/widgets/fortuneWheel";
-import { WHEEL_ADD_PATH } from "~/widgets/wheelAddTitles";
-import { WHEEL_GUIDE_PATH } from "~/widgets/wheelGuide";
 import { WheelPresetsPanel } from "~/widgets/wheelPresets";
 import { WheelTitleList } from "~/widgets/wheelTitleList";
-import { WHEEL_WINNER_PATH } from "~/widgets/wheelWinner";
 
 const NO_ELIMINATED: number[] = [];
 const CELEBRATION_DELAY_MS = 1100;

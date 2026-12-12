@@ -1,5 +1,4 @@
 import type { WheelMode } from "~/shared/types";
-import { MAX_SPIN_DURATION, MIN_SPIN_DURATION } from "~/shared/types/wheel";
 import { cn } from "~/shared/lib";
 
 interface WheelSettingsProps {
@@ -10,6 +9,9 @@ interface WheelSettingsProps {
     /** Drop the card chrome when the parent already provides a surface. */
     bare?: boolean;
 }
+
+const MIN_SPIN_DURATION = 1;
+const MAX_SPIN_DURATION = 20;
 
 const modes: Array<{ value: WheelMode; label: string; hint: string }> = [
     {

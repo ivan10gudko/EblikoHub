@@ -9,7 +9,7 @@ import { useTitleStats } from "~/features/titleFilter/hooks/useTitleStats";
 import { WheelFilters } from "~/features/wheelFilter";
 import { useWheelSession } from "~/features/wheelSession";
 import { Button } from "~/shared/ui/Button";
-import { TitleCatalogPicker } from "~/widgets/wheelOnboarding";
+import { TitleCatalogPicker } from "./TitleCatalogPicker";
 
 interface WheelAddTitlesProps {
     onClose: () => void;

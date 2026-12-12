@@ -3,8 +3,13 @@ import type { WheelConfigTitle } from "~/entities/wheel-current";
 import type { TitleShort } from "~/entities/titleRecord";
 import { Button } from "~/shared/ui/Button";
 import { cn } from "~/shared/lib";
-import { cycleWheelMultiplier } from "~/shared/types/wheel";
 import { filterWheelTitles, overallRating, useWheelFilterStore } from "~/features/wheelFilter";
+
+const MIN_WHEEL_MULTIPLIER = 1;
+const MAX_WHEEL_MULTIPLIER = 5;
+
+const cycleWheelMultiplier = (value: number) =>
+    value >= MAX_WHEEL_MULTIPLIER ? MIN_WHEEL_MULTIPLIER : value + 1;
 
 interface WheelTitleListProps {
     titles: Array<WheelConfigTitle<TitleShort>>;

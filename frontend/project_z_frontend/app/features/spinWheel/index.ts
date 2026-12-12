@@ -1,2 +1,2 @@
-export { FortuneWheel } from "./FortuneWheel";
-export type { WheelSlice } from "./FortuneWheel";
+export { FortuneWheel } from "./ui/FortuneWheel";
+export type { WheelSlice } from "./types";

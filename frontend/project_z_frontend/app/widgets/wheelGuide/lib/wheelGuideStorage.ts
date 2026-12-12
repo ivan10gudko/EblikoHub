@@ -1,6 +1,5 @@
 const STORAGE_KEY = "wheel-guide-seen";
 
-export const WHEEL_GUIDE_PATH = "/wheel/guide";
 
 export const hasSeenWheelGuide = (): boolean => {
     if (typeof window === "undefined") return true;

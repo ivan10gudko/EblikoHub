@@ -5,7 +5,6 @@ import { Button } from "~/shared/ui/Button";
 
 interface WheelWinnerProps {
     title: TitleShort;
-    /** The title survived an elimination game, so the game can be restarted. */
     elimination: boolean;
     onClose: () => void;
     onRestart: () => void;

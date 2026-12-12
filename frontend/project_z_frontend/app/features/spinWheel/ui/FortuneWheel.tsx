@@ -4,12 +4,10 @@ import { TitleTypeOptionsColors } from "~/entities/titleRecord";
 import { cn } from "~/shared/lib";
 import { Button } from "~/shared/ui/Button";
 import { LogoImg } from "~/shared/ui/Logo";
-import { indexUnderPointer, pickWeightedIndex, spinTarget } from "./lib/spin";
-import { SLICE_TRANSITION_SECONDS, useSliceTransition, type WheelSegment } from "./lib/useSliceTransition";
-import { useSpaceKey } from "./lib/useSpaceKey";
-import type { WheelSlice } from "./types";
-
-export type { WheelSlice };
+import { indexUnderPointer, pickWeightedIndex, spinTarget } from "../lib/spin";
+import { SLICE_TRANSITION_SECONDS, useSliceTransition, type WheelSegment } from "../lib/useSliceTransition";
+import { useSpaceKey } from "../lib/useSpaceKey";
+import type { WheelSlice } from "../types";
 
 interface FortuneWheelProps {
     slices: WheelSlice[];
