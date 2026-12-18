@@ -8,12 +8,14 @@ import type { Room, UpdateRoomPayload } from "~/entities/room";
 
 interface RoomSettingGeneralTabProps {
   room: Room;
+  headerAction?: React.ReactNode;
 }
 
 export const RoomSettingGeneralTab: React.FC<RoomSettingGeneralTabProps> = ({
   room,
+  headerAction,
 }) => {
-  const { updateRoom } = useRoomMutation();
+  const { updateRoom, isUpdating } = useRoomMutation();
 
   const [formData, setFormData] = useState<UpdateRoomPayload>({
     roomName: room?.roomName || "",
@@ -46,7 +48,7 @@ export const RoomSettingGeneralTab: React.FC<RoomSettingGeneralTabProps> = ({
     <div className="w-full max-w-3xl bg-background border border-border rounded-2xl shadow-2xl overflow-hidden text-left transition-all">
       <div className="p-4 sm:p-6 bg-card border-b border-border flex items-center gap-3">
         <SettingsIcon sx={{ color: "#ffa31a", fontSize: 22 }} />
-        <div>
+        <div className="min-w-0">
           <div className="text-primary font-semibold text-xs uppercase tracking-wider">
             Room Management
           </div>
@@ -54,6 +56,7 @@ export const RoomSettingGeneralTab: React.FC<RoomSettingGeneralTabProps> = ({
             {formData.roomName || "Unnamed Space"}
           </h3>
         </div>
+        {headerAction && <div className="ml-auto">{headerAction}</div>}
       </div>
 
       <form onSubmit={handleSubmit} className="p-4 sm:p-6 flex flex-col gap-6">
@@ -106,10 +109,10 @@ export const RoomSettingGeneralTab: React.FC<RoomSettingGeneralTabProps> = ({
           <Button
             type="submit"
             variant="save"
-            disabled={updateRoom.isPending}
+            disabled={isUpdating}
             className="w-full md:w-auto h-11 sm:h-12"
           >
-            {updateRoom.isPending ? "Saving changes..." : "Save changes"}
+            {isUpdating ? "Saving changes..." : "Save changes"}
           </Button>
         </div>
       </form>
