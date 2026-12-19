@@ -6,20 +6,25 @@ import { useTitleFilterStore, type TitleSortType } from "~/features/titleFilter/
 import { useTitleChangesHighlight } from './hooks/useTitleChangesHighlight';
 import { ChangeHighlight } from '~/shared/ui/ChangeHighlight';
 import { TitleHoverPreview } from '~/shared/ui/HoverPreviewImage';
+import { cn } from '~/shared/lib';
 
 interface WatchlistRowReadOnlyProps {
   title: TitleRecord;
   index: number;
   showNumber: boolean;
   onRowClick: (title: TitleRecord) => void;
+ leading?: React.ReactNode;
+  interactive?: boolean;
+  className?: string;
 }
 
-export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick }: WatchlistRowReadOnlyProps) => {
+export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick, leading, interactive = true, className }: WatchlistRowReadOnlyProps) => {
   const navigate = useNavigate();
 
   const changedFields = useTitleChangesHighlight(title, 1000);
 
   const handleImageClick = (e: React.MouseEvent) => {
+    if (!interactive) return;
     e.stopPropagation();
     if (title.apiTitleId) navigate(`/anime/${title.apiTitleId}`);
   };
@@ -31,10 +36,16 @@ export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick }: W
   return (
     <div
       onClick={() => onRowClick(title)}
-      className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4 bg-card p-2 rounded-xl border transition-all duration-300 w-full min-w-0 cursor-pointer hover:border-border/80 ${themeClasses} ${title.pinned ? "border-primary/30" : ""
-        }`}
+      className={cn(
+        "flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4 bg-card p-2 rounded-xl border transition-all duration-300 w-full min-w-0 cursor-pointer hover:border-border/80",
+        themeClasses,
+        title.pinned && "border-primary/30",
+        className,
+      )}
     >
       <div className="flex items-center flex-1 gap-3 min-w-0 max-w-full">
+        {leading}
+
         {showNumber && !title.pinned && (
           <div className="flex items-center justify-center h-10 w-6 pl-1 select-none flex-shrink-0">
             <span translate="no" className="text-gray-400 font-bold text-sm sm:text-base">
@@ -61,7 +72,7 @@ export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick }: W
         </ChangeHighlight>
       </div>
 
-      <div className="flex items-center justify-between sm:justify-end gap-3 sm:w-auto mt-2 sm:mt-0 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+      <div className="flex items-center justify-between sm:justify-end gap-3 sm:w-auto mt-2 sm:mt-0 flex-shrink-0" onClick={interactive ? (e) => e.stopPropagation() : undefined}>
         <ChangeHighlight isChanged={changedFields.status}>
           <ReadOnlyStatusBadge status={title.status} />
         </ChangeHighlight>
@@ -74,9 +85,11 @@ export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick }: W
           />
         </ChangeHighlight>
 
-        <div className="flex-shrink-0 ml-1 border-l border-border pl-2">
-          <TitleActionsMenu titleId={title.titleId} isOwn={false} />
-        </div>
+        {interactive && (
+          <div className="flex-shrink-0 ml-1 border-l border-border pl-2">
+            <TitleActionsMenu titleId={title.titleId} isOwn={false} />
+          </div>
+        )}
       </div>
     </div>
   );

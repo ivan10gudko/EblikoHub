@@ -88,7 +88,7 @@ public class RoomController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @PreAuthorize("@securityService.isRoomOwner(#roomId)")
+    @PreAuthorize("@securityService.isAdminOrOwner(#roomId)")
     @PatchMapping(path = "/{roomId}")
     public ResponseEntity<RoomDto> roomPartialUpdate(
             @PathVariable("roomId") long roomId, @RequestBody RoomPatchUpdateDto dto) {

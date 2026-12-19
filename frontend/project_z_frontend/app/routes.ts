@@ -5,7 +5,7 @@ import {
     layout,
     prefix,
 } from "@react-router/dev/routes";
-import { adminModalRoutes, roomMainModalRoutes, roomTitleModalRoutes, titleModalRoutes } from "./routes/modals/routes.config";
+import { adminModalRoutes, roomMainModalRoutes, roomTitleModalRoutes, titleModalRoutes, wheelModalRoutes } from "./routes/modals/routes.config";
 
 export default [
     layout("./routes/_main.tsx", [
@@ -27,6 +27,7 @@ export default [
         ]),
 
         layout("./routes/_protected.tsx", [
+            route("wheel", "./routes/wheel.tsx", wheelModalRoutes("wheel")),
 
             route("profile", "./routes/_profile.tsx", [
                 index("./routes/profile._index.tsx"),

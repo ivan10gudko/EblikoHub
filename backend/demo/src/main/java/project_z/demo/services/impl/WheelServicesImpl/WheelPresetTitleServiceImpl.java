@@ -1,5 +1,6 @@
 package project_z.demo.services.impl.WheelServicesImpl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -9,8 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import project_z.demo.Mappers.Mapper;
 import project_z.demo.common.Exceptions.ResourceNotFoundException;
+import project_z.demo.common.Exceptions.WheelPresetExceptions.InvalidWheelMultiplierException;
 import project_z.demo.dto.WheelPresetTitleDtos.WheelPresetTitleCreateDto;
 import project_z.demo.dto.WheelPresetTitleDtos.WheelPresetTitleDetailsDto;
+import project_z.demo.dto.WheelPresetTitleDtos.WheelPresetTitlePatchDto;
 import project_z.demo.entity.wheelEntitys.WheelPresetTitleEntity;
 import project_z.demo.entity.wheelEntitys.WheelPresetTitleId;
 import project_z.demo.repositories.TitleRepository;
@@ -53,6 +56,31 @@ public class WheelPresetTitleServiceImpl implements WheelPresetTitleService {
                 .toList();
 
         repository.deleteAllById(ids);
+    }
+
+    @Override
+    @Transactional
+    public void updateMultipliers(UUID presetId, List<WheelPresetTitlePatchDto> dtos) {
+        if (dtos == null || dtos.isEmpty()) {
+            return;
+        }
+        if (!presetRepository.existsById(presetId)) {
+            throw new ResourceNotFoundException("Preset not found");
+        }
+
+        List<WheelPresetTitleEntity> entities = new ArrayList<>();
+        for (WheelPresetTitlePatchDto dto : dtos) {
+            if (dto.multiplier() == null || dto.multiplier() < 1 || dto.multiplier() > 5) {
+                throw new InvalidWheelMultiplierException("multiplier must be between 1 and 5");
+            }
+            WheelPresetTitleId id = new WheelPresetTitleId(presetId, dto.titleId());
+            WheelPresetTitleEntity entity = repository.findById(id)
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Title " + dto.titleId() + " is not in the preset"));
+            entity.setMultiplier(dto.multiplier());
+            entities.add(entity);
+        }
+        repository.saveAll(entities);
     }
 
 }

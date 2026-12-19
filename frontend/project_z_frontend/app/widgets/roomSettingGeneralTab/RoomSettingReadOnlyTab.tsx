@@ -9,9 +9,10 @@ import { formatDate } from "~/shared/helpers";
 
 interface RoomSettingReadOnlyTabProps {
   room: Room;
+  headerAction?: React.ReactNode;
 }
 
-export const RoomSettingGeneralReadOnlyTab = ({ room }: RoomSettingReadOnlyTabProps) => {
+export const RoomSettingGeneralReadOnlyTab = ({ room, headerAction }: RoomSettingReadOnlyTabProps) => {
   const formattedDate = room?.createdAt ? formatDate(room.createdAt) : "—";
 
   return (
@@ -35,12 +36,13 @@ export const RoomSettingGeneralReadOnlyTab = ({ room }: RoomSettingReadOnlyTabPr
       </div>
 
       <div className="px-6 py-4 bg-card border-b border-border flex items-center justify-between">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <InfoIcon sx={{ color: "#ffa31a", fontSize: 20 }} />
           <h3 className="text-lg font-bold text-foreground tracking-wide">
             {room?.roomName || "Unnamed Space"}
           </h3>
         </div>
+        {headerAction}
       </div>
 
       <div className="p-6 flex flex-col gap-5">

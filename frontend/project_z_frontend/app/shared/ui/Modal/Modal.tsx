@@ -10,9 +10,11 @@ interface ModalProps {
     onClose: () => void;
     maxWidth?: string;
     className?: string;
+    /** Decoration drawn over the backdrop, behind the modal card. */
+    background?: React.ReactNode;
 }
 
-export const Modal = ({ children, title, isOpen, onClose, maxWidth = "max-w-lg", className = "" }: ModalProps) => {
+export const Modal = ({ children, title, isOpen, onClose, maxWidth = "max-w-lg", className = "", background }: ModalProps) => {
     const modalRef = useRef<HTMLDivElement>(null);
     const mouseDownOnOverlayRef = useRef<boolean>(false);
 
@@ -52,10 +54,12 @@ export const Modal = ({ children, title, isOpen, onClose, maxWidth = "max-w-lg",
 
     return createPortal(
         <div
+            data-modal
             className="fixed inset-0 z-[2000] flex items-center justify-center overflow-hidden bg-foreground-muted/20 backdrop-blur-[2px] p-4 md:p-16"
             onMouseDown={handleOverlayMouseDown}
             onMouseUp={handleOverlayMouseUp}
         >
+            {background}
             <div
                 ref={modalRef}
                 className={`

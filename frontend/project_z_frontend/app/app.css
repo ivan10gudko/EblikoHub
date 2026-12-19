@@ -70,6 +70,15 @@
     --success: green;
     --primary-shadow: #d97706;
     --primary-shadow-active: #b45309;
+
+    /* Fortune wheel slices, the same in both themes. */
+    --wheel-orange-light: #fff0d1;
+    --wheel-orange-soft: #ffd08a;
+    --wheel-orange: #ffa31a;
+    --wheel-orange-deep: #db7600;
+    --wheel-orange-burnt: #a94700;
+    --wheel-gray: #696969;
+    --wheel-gray-dark: #383535;
   }
 
   .dark {

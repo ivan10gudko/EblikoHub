@@ -1,4 +1,5 @@
 export * from "./model/titleRecord";
+export { toTitleShort } from "./model/toTitleShort";
 
 export { titleRecordService } from "./api/titleRecordService";
 export type { ActionOptions, RateOptions } from "./api/titleRecordService";

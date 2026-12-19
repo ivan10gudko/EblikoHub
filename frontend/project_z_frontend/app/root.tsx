@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import "./core/resetOnAccountChange";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./shared/lib/queryClient";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
