@@ -70,7 +70,7 @@ export interface TitleParams extends QueryParams {
 
 
 
-export interface CreateTitleRecord extends Omit<TitleRecord, 'titleId' | 'createdAt' | 'customOrder'> { }
+export interface CreateTitleRecord extends Omit<TitleRecord, 'titleId' | 'createdAt' | 'customOrder' | 'userId'> { }
 
 export interface ManageTitleRecordProps {
     initialData: CreateTitleRecord;
