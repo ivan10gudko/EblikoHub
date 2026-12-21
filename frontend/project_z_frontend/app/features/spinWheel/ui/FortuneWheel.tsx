@@ -200,7 +200,7 @@ export const FortuneWheel = ({
                                                 style={fade}
                                             />
                                         )}
-                                        {sliceAngle >= 14 && (
+                                        {sliceAngle >= 1 && (
                                             <text
                                                 x={labelPoint.x}
                                                 y={labelPoint.y}
@@ -210,7 +210,7 @@ export const FortuneWheel = ({
                                                 fontWeight={700}
                                                 fill={color.ink}
                                                 style={fade}
-                                                transform={`rotate(${mid} ${labelPoint.x} ${labelPoint.y})`}
+                                                transform={`rotate(${sliceAngle >= 60 ? mid : mid+90} ${labelPoint.x} ${labelPoint.y})`}
                                             >
                                                 {shorten(slice.titleName, shown.length)}
                                             </text>
@@ -221,10 +221,11 @@ export const FortuneWheel = ({
                                                 y={badgePoint.y}
                                                 textAnchor="middle"
                                                 dominantBaseline="middle"
-                                                fontSize="2.4"
-                                                fontWeight={800}
+                                                fontSize="2.8"
+                                                fontWeight={900}
                                                 fill={color.ink}
                                                 style={fade}
+                                                transform={`rotate(${sliceAngle >= 60 ? mid : mid+90} ${badgePoint.x} ${badgePoint.y})`}
                                             >
                                                 {slice.multiplier}x
                                             </text>
