@@ -284,6 +284,7 @@ export const WheelWorkspace = () => {
                         onCycleMultiplier={cycleMultiplier}
                         onRestore={restoreTitle}
                         onRemove={removeTitle}
+                        onRestart={restartGame}
                         onAdd={() => navigate(WHEEL_ADD_PATH)}
                     />
                 ) : (

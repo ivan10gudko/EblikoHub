@@ -1,7 +1,15 @@
 import { toast } from "react-hot-toast";
+import { Button } from "../ui/Button";
 
 interface NotifyOptions {
   duration?: number;
+}
+
+interface ConfirmOptions extends NotifyOptions {
+  confirmText?: string;
+  cancelText?: string;
+  onCancel?: () => void;
+  variant?: "primary" | "danger";
 }
 
 export const notify = {
@@ -9,8 +17,8 @@ export const notify = {
     toast.custom(
       (t) => (
         <div
-          className={`${t.visible ? "animate-enter" : "animate-leave"} 
-            max-w-md w-full bg-card border-2 border-border/80 text-foreground px-4 py-3 
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+            max-w-md w-full bg-card border-2 border-border/80 text-foreground px-4 py-3
             rounded-xl shadow-xl flex items-center gap-3 font-medium text-sm transition-all`}
         >
           <div className="flex items-center justify-center p-1.5 bg-primary/10 text-primary rounded-lg shrink-0">
@@ -29,8 +37,8 @@ export const notify = {
     toast.custom(
       (t) => (
         <div
-          className={`${t.visible ? "animate-enter" : "animate-leave"} 
-            max-w-md w-full bg-card border-2 border-danger/50 text-foreground px-4 py-3 
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+            max-w-md w-full bg-card border-2 border-danger/50 text-foreground px-4 py-3
             rounded-xl shadow-xl flex items-center gap-3 font-medium text-sm transition-all`}
         >
           <div className="flex items-center justify-center p-1.5 bg-danger/10 text-danger rounded-lg shrink-0">
@@ -49,8 +57,8 @@ export const notify = {
     toast.custom(
       (t) => (
         <div
-          className={`${t.visible ? "animate-enter" : "animate-leave"} 
-            max-w-md w-full bg-card border-2 border-border text-foreground px-4 py-3 
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+            max-w-md w-full bg-card border-2 border-border text-foreground px-4 py-3
             rounded-xl shadow-xl flex items-center gap-3 font-medium text-sm transition-all`}
         >
           <div className="flex items-center justify-center p-1.5 bg-foreground/10 text-foreground-muted rounded-lg shrink-0">
@@ -68,8 +76,8 @@ export const notify = {
     return toast.custom(
       (t) => (
         <div
-          className={`${t.visible ? "animate-enter" : "animate-leave"} 
-            max-w-md w-full bg-card border-2 border-border/80 text-foreground px-4 py-3 
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+            max-w-md w-full bg-card border-2 border-border/80 text-foreground px-4 py-3
             rounded-xl shadow-xl flex items-center gap-3 font-medium text-sm transition-all`}
         >
           <div className="flex items-center justify-center p-1.5 text-primary rounded-lg shrink-0">
@@ -81,7 +89,7 @@ export const notify = {
           <div className="flex-1 break-words">{message}</div>
         </div>
       ),
-      { id: Math.random().toString() } 
+      { id: Math.random().toString() }
     );
   },
 
@@ -89,8 +97,8 @@ export const notify = {
     toast.custom(
       (t) => (
         <div
-          className={`${t.visible ? "animate-enter" : "animate-leave"} 
-            max-w-md w-full bg-card border-2 border-border/80 text-foreground px-4 py-3 
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+            max-w-md w-full bg-card border-2 border-border/80 text-foreground px-4 py-3
             rounded-xl shadow-xl flex items-center gap-3 font-medium text-sm transition-all`}
         >
           <div className="flex items-center justify-center p-1.5 bg-primary/10 text-primary rounded-lg shrink-0">
@@ -109,8 +117,8 @@ export const notify = {
     toast.custom(
       (t) => (
         <div
-          className={`${t.visible ? "animate-enter" : "animate-leave"} 
-            max-w-md w-full bg-card border-2 border-danger/50 text-foreground px-4 py-3 
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+            max-w-md w-full bg-card border-2 border-danger/50 text-foreground px-4 py-3
             rounded-xl shadow-xl flex items-center gap-3 font-medium text-sm transition-all`}
         >
           <div className="flex items-center justify-center p-1.5 bg-danger/10 text-danger rounded-lg shrink-0">
@@ -123,5 +131,70 @@ export const notify = {
       ),
       { id: toastId, duration: options?.duration ?? 3000 }
     );
-  }
+  },
+  confirm: (
+    message: string,
+    onConfirm: () => void,
+    options?: ConfirmOptions
+  ) => {
+    const isDanger = options?.variant === "danger";
+
+    toast.custom(
+      (t) => (
+        <div
+          className={`${t.visible ? "animate-enter" : "animate-leave"}
+              max-w-md w-full bg-card border-2 ${isDanger ? "border-danger/50" : "border-border/80"
+            } text-foreground px-4 py-3.5 rounded-xl shadow-xl flex flex-col gap-3 font-medium text-sm transition-all`}
+        >
+          <div className="flex items-start gap-3">
+            <div
+              className={`flex items-center justify-center p-1.5 rounded-lg shrink-0 ${isDanger
+                ? "bg-danger/10 text-danger"
+                : "bg-primary/10 text-primary"
+                }`}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="2.5"
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"
+                />
+              </svg>
+            </div>
+            <div className="flex-1 break-words pt-0.5">{message}</div>
+          </div>
+
+          <div className="flex items-center justify-end gap-2">
+            <Button
+              variant="close"
+              className="h-11 px-5"
+              onClick={() => {
+                toast.dismiss(t.id);
+                options?.onCancel?.();
+              }}
+            >
+              {options?.cancelText ?? "Cancel"}
+            </Button>
+            <Button
+              onClick={() => {
+                toast.dismiss(t.id);
+                onConfirm();
+              }}
+              variant={isDanger ? "destructive" : "accept"}
+            >
+              {options?.confirmText ?? "Confirm"}
+            </Button>
+          </div>
+        </div>
+      ),
+      { duration: options?.duration ?? Infinity }
+    );
+  },
 };
