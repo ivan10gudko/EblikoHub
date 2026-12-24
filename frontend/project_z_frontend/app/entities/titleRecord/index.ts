@@ -9,6 +9,7 @@ export { useTitleByApiId } from "./hooks/useTitleByApiId"
 export { useTitleRecordMutation } from "./hooks/useTitleRecordMutation";
 export { useReorderWatchlist } from "./hooks/useReorderWatchlist";
 export { useCreateTitleRecord } from "./hooks/useCreateTitleRecord";
+export { useAddToMyList } from "./hooks/useAddToMyList";
 export type { ManageTitleRecordProps, TitleStats } from "./model/titleRecord";
 
 export { default as StatusSelect } from "./ui/StatusSelect";

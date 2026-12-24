@@ -9,7 +9,9 @@ import type { JSX } from "react";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import ViewListIcon from "@mui/icons-material/ViewList";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+import PlaylistAddIcon from "@mui/icons-material/PlaylistAdd";
 import { useNavigate } from "react-router";
+import { useAddToMyList } from "../hooks/useAddToMyList";
 
 interface ActionItem {
   key: string;
@@ -31,6 +33,7 @@ export const TitleActionsMenu = ({
   onDelete,
 }: TitleActionsMenuProps) => {
   const navigate = useNavigate();
+  const { addToMyList, isAdding } = useAddToMyList();
   const openRating = () => navigate(`rating/${titleId}`);
   const actions: ActionItem[] = [
     {
@@ -60,6 +63,15 @@ export const TitleActionsMenu = ({
       icon: <ViewListIcon sx={{ fontSize: 16 }} />,
       onClick: () => navigate(`seasons/${titleId}`),
       show: true,
+    },
+    {
+      key: "addToMyList",
+      label: isAdding ? "Adding..." : "Add to my list",
+      icon: <PlaylistAddIcon sx={{ fontSize: 16 }} />,
+      onClick: () => {
+        if (!isAdding) addToMyList(titleId);
+      },
+      show: !isOwn,
     },
   ];
 
