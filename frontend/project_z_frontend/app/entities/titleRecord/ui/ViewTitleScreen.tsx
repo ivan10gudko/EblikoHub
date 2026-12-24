@@ -1,5 +1,7 @@
 import { useMemo } from "react";
+import { useMatch, useNavigate } from "react-router";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import PushPinIcon from "@mui/icons-material/PushPin";
 import {
   titleTypeOptions,
@@ -9,6 +11,7 @@ import {
 } from "~/entities/titleRecord";
 import { formatDate } from "~/shared/helpers";
 import { useChangesHighlight } from "~/shared/hooks";
+import { Button } from "~/shared/ui/Button";
 import { EntityView } from "~/shared/ui/EntityView/EntityView";
 import type {
   EntityViewChanged,
@@ -67,6 +70,8 @@ const useViewTitleChangesHighlight = (
 export const ViewTitleScreen = ({ titleId, onClose, onEditClick, isOwn }: ViewTitleScreenProps) => {
   const { data: title } = useTitleById(titleId ?? undefined);
   const changed = useViewTitleChangesHighlight(title, 2000);
+  const navigate = useNavigate();
+  const isOnExternalTitlePage = Boolean(useMatch("/anime/:id/*"));
 
   if (!title) {
     return (
@@ -87,7 +92,19 @@ export const ViewTitleScreen = ({ titleId, onClose, onEditClick, isOwn }: ViewTi
             <EntityView.Type options={titleTypeOptions} colors={TitleTypeOptionsColors} />
             <EntityView.Status />
           </EntityView.Row>
-          <EntityView.Rating />
+          <div className="flex flex-col items-center gap-4 sm:grid sm:grid-cols-2 sm:items-end">
+            <EntityView.Rating />
+            {title.apiTitleId && !isOnExternalTitlePage && (
+              <Button
+                variant="accept"
+                className="h-10 px-4 gap-2 whitespace-nowrap sm:justify-self-start"
+                onClick={() => navigate(`/anime/${title.apiTitleId}`)}
+              >
+                <OpenInNewIcon sx={{ fontSize: 16 }} />
+                Go to external title
+              </Button>
+            )}
+          </div>
         </EntityView.Header>
 
         <EntityView.Description />

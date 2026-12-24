@@ -26,7 +26,7 @@ export const PinnedWatchlistRow = ({ title }: PinnedWatchlistRowProps) => {
 
   const handleImageClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (title.apiTitleId) navigate(`/anime/${title.apiTitleId}`);
+    navigate(`view/${title.titleId}`);
   };
 
 

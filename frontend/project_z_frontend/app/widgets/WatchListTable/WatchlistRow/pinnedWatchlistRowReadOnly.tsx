@@ -1,5 +1,3 @@
-import React from 'react';
-import { useNavigate } from "react-router";
 import { ReadOnlyStatusBadge, TitleTypeThemes, TitlePinnedThemes, type TitleRecord, TitleActionsMenu } from "~/entities/titleRecord";
 import { CompactRate } from "~/shared/ui/CompactRate";
 import { useTitleFilterStore, type TitleSortType } from "~/features/titleFilter/store/titleFilter.store";
@@ -14,8 +12,6 @@ interface PinnedWatchlistRowReadOnlyProps {
 }
 
 export const PinnedWatchlistRowReadOnly = ({ title, onRowClick }: PinnedWatchlistRowReadOnlyProps) => {
-  const navigate = useNavigate();
-
   const changedFields = useTitleChangesHighlight(title, 1000);
 
   const themeClasses = title.titleType ? TitleTypeThemes[title.titleType] : "";
@@ -24,10 +20,6 @@ export const PinnedWatchlistRowReadOnly = ({ title, onRowClick }: PinnedWatchlis
   const sortBy = useTitleFilterStore((state) => state.sortBy);
   const isAvgView = sortBy === ("avgRating" as TitleSortType);
 
-  const handleImageClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (title.apiTitleId) navigate(`/anime/${title.apiTitleId}`);
-  };
   return (
     <div
       onClick={() => onRowClick(title)}
@@ -44,7 +36,6 @@ export const PinnedWatchlistRowReadOnly = ({ title, onRowClick }: PinnedWatchlis
           <TitleHoverPreview
             imageUrl={title.imageUrl ?? undefined}
             titleName={title.titleName || "Title poster"}
-            onClick={handleImageClick}
             className="h-full w-full rounded-lg shadow-inner bg-muted/20 flex-shrink-0"
           />
         </div>
