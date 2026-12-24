@@ -20,6 +20,7 @@ interface FortuneWheelProps {
 }
 
 const WIND_UP_DEGREES = 14;
+const MIN_TANGENTIAL_ANGLE = 60;
 
 const polar = (angleFromTop: number, radius: number) => {
     const radians = ((angleFromTop - 90) * Math.PI) / 180;
@@ -36,9 +37,16 @@ const slicePath = (start: number, end: number, radius: number) => {
     return `M 50 50 L ${startPoint.x} ${startPoint.y} A ${radius} ${radius} 0 ${largeArc} 1 ${endPoint.x} ${endPoint.y} Z`;
 };
 
-const shorten = (name: string, count: number) => {
-    const max = count > 20 ? 8 : count > 10 ? 12 : 18;
-    return name.length > max ? `${name.slice(0, max - 1)}…` : name;
+
+
+const shorten = (name: string, angle: number) => {
+  let max = 14;
+
+  if (angle >= MIN_TANGENTIAL_ANGLE) {
+    max = angle / 3
+  }
+
+  return name.length > max ? `${name.slice(0, max - 1)}…` : name;
 };
 
 const idsKey = (slices: WheelSlice[]) => slices.map((slice) => slice.titleId).join("|");
@@ -182,8 +190,12 @@ export const FortuneWheel = ({
                                 const end = start + sliceAngle;
                                 const mid = start + sliceAngle / 2;
                                 endAngle = end;
-
-                                const labelPoint = polar(mid, shown.length > 16 ? 30 : 33);
+                              
+                              const shortenLabel = shorten(slice.titleName, sliceAngle);
+                              const sizePadding = Number(shown.length > 18) * 2; 
+                              const radius = sliceAngle > MIN_TANGENTIAL_ANGLE ? 30 : (36 + sizePadding) - shortenLabel.length / 2
+                              console.log(radius)
+                                const labelPoint = polar(mid,radius );
                                 const badgePoint = polar(mid, 42);
                                 const fade = { transition: `fill ${SLICE_TRANSITION_SECONDS}s` };
 
@@ -210,12 +222,12 @@ export const FortuneWheel = ({
                                                 fontWeight={700}
                                                 fill={color.ink}
                                                 style={fade}
-                                                transform={`rotate(${sliceAngle >= 60 ? mid : mid+90} ${labelPoint.x} ${labelPoint.y})`}
+                                                transform={`rotate(${sliceAngle >= MIN_TANGENTIAL_ANGLE ? mid : mid+90} ${labelPoint.x} ${labelPoint.y})`}
                                             >
-                                                {shorten(slice.titleName, shown.length)}
+                                               {shortenLabel}
                                             </text>
                                         )}
-                                        {slice.multiplier > 1 && sliceAngle >= 16 && (
+                                        {slice.multiplier > 1 && (
                                             <text
                                                 x={badgePoint.x}
                                                 y={badgePoint.y}
@@ -225,7 +237,7 @@ export const FortuneWheel = ({
                                                 fontWeight={900}
                                                 fill={color.ink}
                                                 style={fade}
-                                                transform={`rotate(${sliceAngle >= 60 ? mid : mid+90} ${badgePoint.x} ${badgePoint.y})`}
+                                                transform={`rotate(${sliceAngle >= MIN_TANGENTIAL_ANGLE ? mid : mid+90} ${badgePoint.x} ${badgePoint.y})`}
                                             >
                                                 {slice.multiplier}x
                                             </text>
@@ -265,7 +277,7 @@ export const FortuneWheel = ({
 
             {!hideSpin && (
                 <div className="shrink-0 flex flex-col items-center gap-1">
-                    <Button type="button" variant="fill" onClick={press} disabled={!pressEnabled} className="min-w-36 h-12 text-base font-black">
+                    <Button type="button" variant="fill" onClick={press} disabled={!pressEnabled} className="z-10 min-w-36 h-12 text-base font-black">
                         {animating ? "Spinning..." : canRestart ? "Start over" : "Spin"}
                     </Button>
                     <p className="h-5 text-sm text-foreground-muted truncate max-w-full px-4">
