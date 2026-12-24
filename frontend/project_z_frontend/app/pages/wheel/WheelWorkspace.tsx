@@ -52,6 +52,7 @@ export const WheelWorkspace = () => {
         userId ? (state.eliminatedByUser[userId] ?? NO_ELIMINATED) : NO_ELIMINATED,
     );
     const eliminate = useWheelSession((state) => state.eliminate);
+    const restore = useWheelSession((state) => state.restore);
     const clearEliminated = useWheelSession((state) => state.clearEliminated);
     const forgetEliminated = useWheelSession((state) => state.forgetEliminated);
     const setChampion = useWheelSession((state) => state.setChampion);
@@ -148,7 +149,13 @@ export const WheelWorkspace = () => {
         }
         removeFromCurrent([titleId]);
         if (userId) forgetEliminated(userId, [titleId]);
-    };
+  };
+
+  const restoreTitle = (titleId: number) => {
+    if (editing && editingPresetId) return;
+    
+    if (userId) restore(userId, titleId);
+  }
 
     const handleSpinEnd = (winner : WheelSlice) => {
         setSpinning(false);
@@ -275,7 +282,9 @@ export const WheelWorkspace = () => {
                         eliminatedIds={eliminatedForView}
                         spinning={isSpinning}
                         onCycleMultiplier={cycleMultiplier}
+                        onRestore={restoreTitle}
                         onRemove={removeTitle}
+                        onRestart={restartGame}
                         onAdd={() => navigate(WHEEL_ADD_PATH)}
                     />
                 ) : (
