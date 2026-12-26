@@ -21,6 +21,7 @@ interface WheelSessionState {
     exitPresetEdit: () => void;
     eliminatedByUser: Record<string, number[]>;
     eliminate: (userId: string, titleId: number) => void;
+    restore: (userId: string, titleId: number) => void;
     clearEliminated: (userId: string) => void;
     forgetEliminated: (userId: string, titleIds: number[]) => void;
 }
@@ -47,6 +48,17 @@ export const useWheelSession = create<WheelSessionState>()(
                         eliminatedByUser: {
                             ...state.eliminatedByUser,
                             [userId]: [...current, titleId],
+                        },
+                    };
+                }),
+            restore: (userId, titleId) =>
+                set((state) => {
+                  const current = state.eliminatedByUser[userId] ?? [];
+                  if (!current.includes(titleId)) return state;
+                    return {
+                        eliminatedByUser: {
+                            ...state.eliminatedByUser,
+                            [userId]: current.filter(id=> id!== titleId),
                         },
                     };
                 }),
