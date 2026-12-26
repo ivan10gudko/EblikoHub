@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { cn } from "~/shared/lib";
+import { cn } from "../../lib/utils";
 
 type ButtonVariants =
   | "fill"

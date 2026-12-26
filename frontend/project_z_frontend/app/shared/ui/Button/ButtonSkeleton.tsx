@@ -1,6 +1,5 @@
 import type { FC } from "react";
-import { cn } from "~/shared/lib";
-
+import { cn } from "../../lib/utils";
 type ButtonVariants = "fill" | "outline" | "text-only" | "cancel" | "save";
 
 interface SkeletonProps {
