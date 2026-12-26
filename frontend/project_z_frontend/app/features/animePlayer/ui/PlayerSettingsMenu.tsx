@@ -116,59 +116,64 @@ const SourceSubMenu: React.FC<SourceSubMenuProps> = ({
   portalContainer,
   onOpenChange,
   onSelect,
-}) => (
-  <DropdownMenu.Sub onOpenChange={onOpenChange}>
-    <DropdownMenu.SubTrigger className={menuItemClass}>
-      <span>Source</span>
-      <span className="ml-4 flex items-center gap-2 text-xs text-foreground-muted">
-        {selectedProvider ?? activeProvider ?? "Auto"}
-        <FaChevronRight className="text-[10px]" />
-      </span>
-    </DropdownMenu.SubTrigger>
-    <DropdownMenu.Portal container={portalContainer}>
-      <DropdownMenu.SubContent sideOffset={6} className={menuContentClass}>
-        <DropdownMenu.Item
-          onSelect={() => onSelect(null)}
-          className={`${menuItemClass} ${selectedProvider === null ? "text-primary" : ""}`}
-        >
-          <span>Auto</span>
-          {selectedProvider === null && <FaCheck className="text-xs" />}
-        </DropdownMenu.Item>
+}) => {
+  const isAutoSelected = selectedProvider === null;
 
-        {loading && (
-          <div className="px-3 py-2 text-xs text-foreground-muted">Loading sources...</div>
-        )}
+  return (
+    <DropdownMenu.Sub onOpenChange={onOpenChange}>
+      <DropdownMenu.SubTrigger className={menuItemClass}>
+        <span>Source</span>
+        <span className="ml-4 flex items-center gap-2 text-xs text-foreground-muted">
+          {selectedProvider ?? activeProvider ?? "Auto"}
+          <FaChevronRight className="text-[10px]" />
+        </span>
+      </DropdownMenu.SubTrigger>
+      <DropdownMenu.Portal container={portalContainer}>
+        <DropdownMenu.SubContent sideOffset={6} className={menuContentClass}>
+          <DropdownMenu.Item
+            onSelect={() => onSelect(null)}
+            className={`${menuItemClass} ${isAutoSelected ? "text-primary" : ""}`}
+          >
+            <span>Auto</span>
+            {isAutoSelected && <FaCheck className="text-xs" />}
+          </DropdownMenu.Item>
 
-        {!loading &&
-          sources.map((src) => {
-            const isCurrent =
-              selectedProvider !== null
-                ? src.name.toLowerCase() === selectedProvider.toLowerCase()
-                : src.name.toLowerCase() === (activeProvider ?? "").toLowerCase();
+          {loading && (
+            <div className="px-3 py-2 text-xs text-foreground-muted">Loading sources...</div>
+          )}
 
-            return (
-              <DropdownMenu.Item
-                key={src.name}
-                disabled={!src.isAvailable}
-                onSelect={() => onSelect(src.name)}
-                className={`${menuItemClass} ${isCurrent ? "text-primary" : ""} disabled:opacity-40`}
-              >
-                <span className="flex items-center gap-2">
-                  <span>{src.name}</span>
-                  {isCurrent && (
-                    <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[10px] uppercase text-primary">
-                      current
-                    </span>
-                  )}
-                </span>
-                {isCurrent && <FaCheck className="text-xs" />}
-              </DropdownMenu.Item>
-            );
-          })}
-      </DropdownMenu.SubContent>
-    </DropdownMenu.Portal>
-  </DropdownMenu.Sub>
-);
+          {!loading &&
+            sources.map((src) => {
+              const normalizedSrc = src.name.toLowerCase();
+              const isManualSelected =
+                !isAutoSelected && normalizedSrc === selectedProvider.toLowerCase();
+              const isEffectiveCurrent =
+                normalizedSrc === (activeProvider ?? "").toLowerCase();
+
+              return (
+                <DropdownMenu.Item
+                  key={src.name}
+                  disabled={!src.isAvailable}
+                  onSelect={() => onSelect(src.name)}
+                  className={`${menuItemClass} ${isManualSelected ? "text-primary" : ""} disabled:opacity-40`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span>{src.name}</span>
+                    {isEffectiveCurrent && (
+                      <span className="rounded bg-primary/15 px-1.5 py-0.5 text-[10px] uppercase text-primary">
+                        current
+                      </span>
+                    )}
+                  </span>
+                  {isManualSelected && <FaCheck className="text-xs" />}
+                </DropdownMenu.Item>
+              );
+            })}
+        </DropdownMenu.SubContent>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Sub>
+  );
+};
 
 interface QualitySubMenuProps {
   quality: number | null;
@@ -280,10 +285,11 @@ const SpeedSubMenu: React.FC<SpeedSubMenuProps> = ({
                   key={rate}
                   type="button"
                   onClick={() => onSelect(rate)}
-                  className={`rounded px-1.5 py-1 text-xs tabular-nums transition-colors ${isActive
+                  className={`rounded px-1.5 py-1 text-xs tabular-nums transition-colors ${
+                    isActive
                       ? "bg-primary font-medium text-background"
                       : "bg-background-muted text-foreground hover:bg-foreground/15"
-                    }`}
+                  }`}
                 >
                   {rate}x
                 </button>

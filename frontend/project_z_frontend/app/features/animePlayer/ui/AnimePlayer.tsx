@@ -103,7 +103,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({ anime }) => {
   const streamQuery: EpisodeStreamQueryDto | null = baseStreamQuery
     ? {
         ...baseStreamQuery,
-        provider: provider ?? voice?.providerName ?? baseStreamQuery.provider,
+        provider: voice?.providerName ?? provider ?? baseStreamQuery.provider,
       }
     : null;
 
@@ -126,7 +126,7 @@ export const AnimePlayer: React.FC<AnimePlayerProps> = ({ anime }) => {
     : sortQualitiesDesc(stream.data?.availableQualities ?? []);
 
   const activeProvider =
-    provider ?? voice?.providerName ?? sourcesQuery.data?.defaultProvider ?? null;
+    voice?.providerName ?? provider ?? sourcesQuery.data?.defaultProvider ?? null;
 
   const { hlsRef, playbackErrorReportedRef } = useHlsPlayback({
     videoRef,
