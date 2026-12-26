@@ -1,4 +1,4 @@
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { cn } from "~/shared/lib";
 
@@ -18,6 +18,8 @@ interface SelectProps {
   disabled?: boolean;
   triggerColorClass?: string;
   getOptionClass?: (value: string | number) => string;
+  contentClassName?: string;
+  listClassName?: string;
 }
 
 const SELECT_CLASSES = {
@@ -37,9 +39,12 @@ export const Select: React.FC<SelectProps> = ({
   disabled,
   triggerColorClass = "",
   getOptionClass,
+  contentClassName = "",
+  listClassName = "",
 }) => {
   const id = useId();
   const [open, setOpen] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = options.find(
     (opt) => String(opt.value) === String(value)
@@ -60,6 +65,16 @@ export const Select: React.FC<SelectProps> = ({
 
   const hasCustomBg = className.includes("bg-");
   const backgroundStyle = hasCustomBg ? "" : "bg-background";
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => {
+      listRef.current
+        ?.querySelector<HTMLElement>('[data-select-option="true"][data-selected="true"]')
+        ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, value]);
 
   return (
     <div className={cn("flex flex-col gap-1.5 w-full min-w-0", containerClasses)}>
@@ -117,15 +132,9 @@ export const Select: React.FC<SelectProps> = ({
                 e.preventDefault();
               }
             }}
-            className="z-[3000] w-[var(--radix-dropdown-menu-trigger-width)] min-w-[var(--radix-dropdown-menu-trigger-width)] bg-card border border-border rounded-lg shadow-xl overflow-hidden p-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+            className={cn("z-[3000] w-[var(--radix-dropdown-menu-trigger-width)] min-w-[var(--radix-dropdown-menu-trigger-width)] bg-card border border-border rounded-lg shadow-xl overflow-hidden p-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95", contentClassName)}
           >
-            <div
-              className="w-full max-h-60 overflow-y-auto"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              <style>{`
-                div::-webkit-scrollbar { display: none; }
-              `}</style>
+            <div ref={listRef} className={cn("custom-scrollbar w-full max-h-60 overflow-y-auto", listClassName)}>
 
               {placeholder && (
                 <div className="px-3 py-1.5 text-[11px] font-bold text-muted-foreground/50 uppercase tracking-wider select-none">
@@ -142,6 +151,8 @@ export const Select: React.FC<SelectProps> = ({
                 return (
                   <DropdownMenu.Item
                     key={option.value}
+                    data-select-option="true"
+                    data-selected={isSelected}
                     onPointerDown={(e) => e.stopPropagation()}
                     onMouseDown={(e) => e.stopPropagation()}
                     onSelect={() => {
