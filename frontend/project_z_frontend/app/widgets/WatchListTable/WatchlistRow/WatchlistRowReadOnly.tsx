@@ -1,5 +1,4 @@
 import React from 'react';
-import { useNavigate } from "react-router";
 import { ReadOnlyStatusBadge, TitleActionsMenu, TitleTypeThemes, type TitleRecord } from "~/entities/titleRecord";
 import { CompactRate } from "~/shared/ui/CompactRate";
 import { useTitleFilterStore, type TitleSortType } from "~/features/titleFilter/store/titleFilter.store";
@@ -19,15 +18,7 @@ interface WatchlistRowReadOnlyProps {
 }
 
 export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick, leading, interactive = true, className }: WatchlistRowReadOnlyProps) => {
-  const navigate = useNavigate();
-
   const changedFields = useTitleChangesHighlight(title, 1000);
-
-  const handleImageClick = (e: React.MouseEvent) => {
-    if (!interactive) return;
-    e.stopPropagation();
-    if (title.apiTitleId) navigate(`/anime/${title.apiTitleId}`);
-  };
 
   const themeClasses = title.titleType ? TitleTypeThemes[title.titleType] : "";
   const sortBy = useTitleFilterStore((state) => state.sortBy);
@@ -60,7 +51,6 @@ export const WatchlistRowReadOnly = ({ title, index, showNumber, onRowClick, lea
           <TitleHoverPreview
             imageUrl={title.imageUrl ?? undefined}
             titleName={title.titleName || "Title poster"}
-            onClick={handleImageClick}
             className="h-full w-full rounded-lg shadow-inner bg-muted/20 flex-shrink-0"
           />
         </div>

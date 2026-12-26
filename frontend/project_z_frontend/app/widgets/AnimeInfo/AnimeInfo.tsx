@@ -1,4 +1,5 @@
 import { AnimeStat, Genres, Synopsis, Title, Trailer, type Anime } from "~/entities/title";
+import { AnimePlayer } from "~/features/animePlayer";
 
 //TODO можна додати компонент зі статистикою друзів( оцінки , хто дивився) пізніше
 interface Props{
@@ -18,6 +19,7 @@ const AnimeInfo : React.FC<Props> = ({data}) => {
         <Genres genres={[...data.genres,...data.themes]} />
         <Synopsis synopsis={data.synopsis}/>
         <Trailer url={data.trailer.embed_url} />
+        <AnimePlayer anime={data} />
     </div> );
 }
 export default AnimeInfo;

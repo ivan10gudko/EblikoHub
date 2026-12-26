@@ -30,7 +30,7 @@ export const WatchlistRow = ({ title, dragHandleProps, index, showNumber }: Watc
 
   const handleImageClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (title.apiTitleId) navigate(`/anime/${title.apiTitleId}`);
+    navigate(`view/${title.titleId}`);
   };
 
   const themeClasses = title.titleType ? TitleTypeThemes[title.titleType] : "";
